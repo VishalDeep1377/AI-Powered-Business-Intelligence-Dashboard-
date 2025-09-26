@@ -1,0 +1,45 @@
+data:
+  sample_csv: data/sample_sales.csv
+  start_date: '2022-01-01'
+  end_date: '2024-12-31'
+  n_products: 200
+  n_regions: 8
+  api_endpoint: 'http://localhost:8000/api/events'
+  cache_ttl_seconds: 3600
+
+model:
+  forecast_model: 'prophet'  # prophet, sarimax, lstm
+  forecast_horizon_days: 30
+  retrain_freq_days: 7
+  validation_split: 0.2
+  min_training_days: 90
+
+anomaly:
+  method: 'isolation_forest'  # isolation_forest, z_score, hybrid
+  contamination: 0.01
+  z_score_threshold: 3.0
+
+app:
+  title: 'AI-Powered Business Intelligence Dashboard'
+  cache_ttl_seconds: 3600
+  max_upload_size_mb: 100
+  default_date_range_days: 90
+
+logging:
+  level: 'INFO'
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  file: 'logs/app.log'
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+api:
+  host: '0.0.0.0'
+  port: 8000
+  speed_multiplier: 1.0
+  max_events_per_second: 10
+
+openai:
+  enabled: false
+  model: 'gpt-3.5-turbo'
+  max_tokens: 150
+  temperature: 0.7
